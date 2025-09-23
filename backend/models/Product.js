@@ -1,0 +1,12 @@
+import mongoose from "mongoose";
+
+const productSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  price: { type: Number, required: true },   // Selling Price
+  costPrice: { type: Number, required: true }, // ✅ Add this for profit calculation
+  stock: { type: Number, required: true },
+  expiryDate: { type: Date },
+  supplierId: { type: mongoose.Schema.Types.ObjectId, ref: "Supplier" }
+});
+
+export default mongoose.model("Product", productSchema);
