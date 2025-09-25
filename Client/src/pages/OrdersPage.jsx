@@ -6,13 +6,15 @@ const OrdersPage = () => {
   const [orders, setOrders] = useState([]);
   const [err, setErr] = useState("");
 
+  const API_URL = import.meta.env.VITE_API_URL;
+
   useEffect(() => {
     fetchOrders();
   }, []);
 
   const fetchOrders = async () => {
     try {
-      const { data } = await axios.get("http://localhost:5000/api/orders");
+      const { data } = await axios.get(`${API_URL}/api/orders`);
       if (data.success) setOrders(data.orders);
     } catch {
       setErr("Failed to fetch orders");

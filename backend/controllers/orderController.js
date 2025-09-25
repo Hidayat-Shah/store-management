@@ -132,25 +132,41 @@ export const monthlySales = async (req, res) => {
     const end = new Date(year, parseInt(month) + 1, 1);
 
     const sales = await Order.find({ createdAt: { $gte: start, $lt: end } });
-    const total = sales.reduce((sum, order) => sum + order.totalAmount, 0);
 
-    res.json({ success: true, month: `${year}-${parseInt(month) + 1}`, totalSales: total, orders: sales });
+    const totalSales = sales.reduce((sum, order) => sum + order.totalAmount, 0);
+    const totalProfit = sales.reduce((sum, order) => sum + order.profit, 0);
+
+    res.json({
+      success: true,
+      month: `${year}-${parseInt(month) + 1}`,
+      totalSales,
+      totalProfit,   // 👈 added
+      orders: sales,
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
 };
 
+
 export const yearlySales = async (req, res) => {
   try {
     const { year } = req.query;
     const start = new Date(year, 0, 1);
-    const end = new Date(parseInt(year) + 1, 0, 1); // Jan 1 of next year (exclusive boundary) ✅
-
+    const end = new Date(parseInt(year) + 1, 0, 1);
 
     const sales = await Order.find({ createdAt: { $gte: start, $lt: end } });
-    const total = sales.reduce((sum, order) => sum + order.totalAmount, 0);
 
-    res.json({ success: true, year, totalSales: total, orders: sales });
+    const totalSales = sales.reduce((sum, order) => sum + order.totalAmount, 0);
+    const totalProfit = sales.reduce((sum, order) => sum + order.profit, 0);
+
+    res.json({
+      success: true,
+      year,
+      totalSales,
+      totalProfit,   // 👈 added
+      orders: sales,
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }

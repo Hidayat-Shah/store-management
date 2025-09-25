@@ -1,8 +1,16 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
-  BarChart, Bar,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
 } from "recharts";
 
 const SalesPage = () => {
@@ -19,7 +27,7 @@ const SalesPage = () => {
     yearlySales: 0,
     yearlyProfit: 0,
   });
-
+  const API_URL = import.meta.env.VITE_API_URL;
   useEffect(() => {
     fetchSales();
   }, []);
@@ -27,15 +35,20 @@ const SalesPage = () => {
   const fetchSales = async () => {
     try {
       // ===== Daily sales (last 7 days) =====
-      const resDaily = await axios.get("http://localhost:5000/api/orders/sales/daily");
-      const dailyData = Object.entries(resDaily.data.dailyTotals).map(([date, values]) => ({
-        date,
-        sales: values.totalSales,
-        profit: values.totalProfit,
-      }));
+      const resDaily = await axios.get(`${API_URL}/api/orders/sales/daily`);
+      const dailyData = Object.entries(resDaily.data.dailyTotals).map(
+        ([date, values]) => ({
+          date,
+          sales: values.totalSales,
+          profit: values.totalProfit,
+        })
+      );
 
       // Get latest day’s totals
-      const lastDay = dailyData[dailyData.length - 1] || { sales: 0, profit: 0 };
+      const lastDay = dailyData[dailyData.length - 1] || {
+        sales: 0,
+        profit: 0,
+      };
 
       setDaily(dailyData);
 
@@ -47,7 +60,7 @@ const SalesPage = () => {
 
       for (let m = 0; m < 12; m++) {
         const res = await axios.get(
-          `http://localhost:5000/api/orders/sales/monthly?year=${year}&month=${m}`
+          `${API_URL}/api/orders/sales/monthly?year=${year}&month=${m}`
         );
 
         monthlyData.push({
@@ -71,7 +84,7 @@ const SalesPage = () => {
 
       for (let y = currentYear - 4; y <= currentYear; y++) {
         const res = await axios.get(
-          `http://localhost:5000/api/orders/sales/yearly?year=${y}`
+          `${API_URL}/api/orders/sales/yearly?year=${y}`
         );
 
         yearlyData.push({
@@ -88,7 +101,9 @@ const SalesPage = () => {
       setYearly(yearlyData);
 
       // ===== Top Selling Products =====
-      const topRes = await axios.get("http://localhost:5000/api/orders/sales/top-products");
+      const topRes = await axios.get(
+        `${API_URL}/api/orders/sales/top-products`
+      );
       setTopProducts(
         topRes.data.topProducts.map((p) => ({
           name: p.product?.name || "Unknown",

@@ -8,13 +8,15 @@ const SupplierPage = () => {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  const API_URL = import.meta.env.VITE_API_URL;
+
   useEffect(() => {
     fetchSuppliers();
   }, []);
 
   const fetchSuppliers = async () => {
     try {
-      const { data } = await axios.get("http://localhost:5000/api/suppliers");
+      const { data } = await axios.get(`${API_URL}/api/suppliers`);
       if (data.success) setSuppliers(data.suppliers);
     } catch (err) {
       setError("Failed to load suppliers");
@@ -29,10 +31,10 @@ const SupplierPage = () => {
 
     try {
       if (editId) {
-        await axios.put(`http://localhost:5000/api/suppliers/${editId}`, form);
+        await axios.put(`${API_URL}/api/suppliers/${editId}`, form);
         setMessage("Supplier updated successfully");
       } else {
-        await axios.post("http://localhost:5000/api/suppliers", form);
+        await axios.post(`${API_URL}/api/suppliers`, form);
         setMessage("Supplier added successfully");
       }
       setForm({ name: "", email: "", phone: "" });
@@ -51,7 +53,7 @@ const SupplierPage = () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this supplier?")) return;
     try {
-      await axios.delete(`http://localhost:5000/api/suppliers/${id}`);
+      await axios.delete(`${API_URL}/api/suppliers/${id}`);
       setMessage("Supplier deleted successfully");
       fetchSuppliers();
     } catch (err) {

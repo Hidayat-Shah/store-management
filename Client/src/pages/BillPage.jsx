@@ -14,7 +14,7 @@ const BillPage = () => {
   const [loading, setLoading] = useState(true);     // for products
 const [submitting, setSubmitting] = useState(false); // for generating bill
 
-
+const API_URL = import.meta.env.VITE_API_URL;
   useEffect(() => {
     fetchProducts();
   }, []);
@@ -22,7 +22,7 @@ const [submitting, setSubmitting] = useState(false); // for generating bill
   const fetchProducts = async () => {
     try {
       setLoading(true); // ✅ start spinner
-      const { data } = await axios.get("http://localhost:5000/api/products");
+      const { data } = await axios.get(`${API_URL}/api/products`);
       if (data.success) setProducts(data.products);
     } catch (err) {
       console.error("Failed to fetch products", err);
@@ -153,12 +153,12 @@ const [submitting, setSubmitting] = useState(false); // for generating bill
       setSubmitting(true); // ✅ show spinner start
   
       if (order.products.length > 0) {
-        await axios.post("http://localhost:5000/api/orders", order);
+        await axios.post(`${API_URL}/api/orders`, order);
       }
   
       const externalProducts = cart.filter((c) => c.external);
       for (let ext of externalProducts) {
-        await axios.post("http://localhost:5000/api/external-purchases", {
+        await axios.post(`${API_URL}/api/external-purchases`, {
           medicineName: ext.product.name,
           price: ext.product.price,
           customerName: customer,
@@ -282,7 +282,7 @@ const [submitting, setSubmitting] = useState(false); // for generating bill
           }`}
         >
           <h5>{p.name}</h5>
-          <p>Price: PKR {p.price}</p>
+          <p>Price: {p.price}</p>
           <p>Stock: {p.stock}</p>
           <p>
             Expiry:{" "}

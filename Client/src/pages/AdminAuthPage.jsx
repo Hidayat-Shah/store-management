@@ -8,6 +8,7 @@ const AdminAuthPage = ({ isLogin }) => {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const API_URL = import.meta.env.VITE_API_URL;
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -18,8 +19,8 @@ const AdminAuthPage = ({ isLogin }) => {
 
     try {
       const endpoint = isLogin
-        ? "http://localhost:5000/api/admins/login"
-        : "http://localhost:5000/api/admins/register";
+        ? `${API_URL}/api/admins/login`
+        : `${API_URL}/api/admins/register`;
 
       const { data } = await axios.post(endpoint, form);
 

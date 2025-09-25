@@ -12,10 +12,12 @@ const ExternalPurchasePage = () => {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
+  const API_URL = import.meta.env.VITE_API_URL;
+
   // Fetch all purchases
   const fetchPurchases = async () => {
     try {
-      const { data } = await axios.get("http://localhost:5000/api/external-purchases");
+      const { data } = await axios.get(`${API_URL}/api/external-purchases`);
       if (data.success) {
         setPurchases(data.purchases);
       }
@@ -40,7 +42,7 @@ const ExternalPurchasePage = () => {
     setMessage("");
 
     try {
-      const { data } = await axios.post("http://localhost:5000/api/external-purchases", form);
+      const { data } = await axios.post(`${API_URL}/api/external-purchases`, form);
       setMessage("Purchase added successfully!");
       setForm({ medicineName: "", price: "", customerName: "" });
       fetchPurchases();
@@ -52,7 +54,7 @@ const ExternalPurchasePage = () => {
   // Handle delete
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/external-purchases/${id}`);
+      await axios.delete(`${API_URL}/api/external-purchases/${id}`);
       setMessage("Purchase deleted successfully!");
       fetchPurchases();
     } catch (err) {
